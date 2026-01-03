@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('resoources', function (Blueprint $table) {
+        Schema::create('resources', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->enum('type', ['lab_komputer', 'kelas', 'ruang_sidang'])->default('lab_komputer');

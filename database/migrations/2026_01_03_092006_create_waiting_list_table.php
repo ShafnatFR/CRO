@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('waiting_list', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('resources_id')->constrained('recources')->onDelete('cascade');
             $table->timestamps();
         });
     }

@@ -18,9 +18,11 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'nim',
         'email',
-        'password',
+        'phone',
+        'role',
+        'total_cancel',
     ];
 
     /**
@@ -44,5 +46,15 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function bookings()
+    {
+        return $this->hashMany(Booking::class);
+    }
+
+    public function waitingListTable()
+    {
+        return $this->hashMany(waitingListTable::class);
     }
 }

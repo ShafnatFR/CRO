@@ -13,7 +13,13 @@ return new class extends Migration
     {
         Schema::create('bookings', function (Blueprint $table) {
             $table->id();
-            
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('resources_id')->constrained('recources')->onDelete('cascade');
+            $table->dateTime('start_time');
+            $table->dateTime('end_time');
+            $table->enum('day', ['senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu', 'minggu']);
+            $table->text('keterangan');
+            $table->enum('status', ['approve', 'pending', 'unapprove']);
             $table->timestamps();
         });
     }
